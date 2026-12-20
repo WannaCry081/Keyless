@@ -24,8 +24,9 @@ def openai_chat(body: dict = Body(examples=[{
         pieces = stream_text(model, system, messages)
 
         def build_chunk(delta: dict, finish_reason: str | None = None) -> str:
-            return format_server_sent_event({**response_base, "object": "chat.completion.chunk",
-                                             "choices": [{"index": 0, "delta": delta, "finish_reason": finish_reason}]})
+            return format_server_sent_event({
+                **response_base, "object": "chat.completion.chunk",
+                "choices": [{"index": 0, "delta": delta, "finish_reason": finish_reason}]})
 
         def stream_chunks():
             yield build_chunk({"role": "assistant", "content": ""})
@@ -42,5 +43,6 @@ def openai_chat(body: dict = Body(examples=[{
     result = run(model, system, messages)
     return {**response_base, "object": "chat.completion",
             "choices": [{"index": 0, "message": {"role": "assistant", "content": result["text"]}, "finish_reason": "stop"}],
-            "usage": {"prompt_tokens": result["input_tokens"], "completion_tokens": result["output_tokens"],
-                      "total_tokens": result["input_tokens"] + result["output_tokens"]}}
+            "usage": {
+                "prompt_tokens": result["input_tokens"], "completion_tokens": result["output_tokens"],
+                "total_tokens": result["input_tokens"] + result["output_tokens"]}}
