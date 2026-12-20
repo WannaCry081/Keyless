@@ -1,0 +1,7 @@
+services:
+  keyless:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"  # local only: never expose your subscription to the network
+    env_file: .env  # API_KEY, and CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`
+    restart: unless-stopped
