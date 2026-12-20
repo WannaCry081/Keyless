@@ -10,7 +10,7 @@ Keyless: a local FastAPI server that answers Anthropic and OpenAI API requests b
 
 ## Structure
 
-```
+```text
 app/
   main.py             # FastAPI app; run with `python -m app.main`
   utils.py            # small shared helpers
@@ -27,7 +27,7 @@ scripts/              # one-off scripts, snake_case file names
 ## Naming (PEP 8)
 
 | Thing | Style |
-|---|---|
+| --- | --- |
 | variables, functions, arguments | `snake_case` |
 | module-level constants | `UPPER_SNAKE_CASE` |
 | classes | `CapWords`; exceptions end in `Error` |
