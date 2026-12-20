@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Keyless logo">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A3A41"/>
+      <stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D4D4DA"/>
+    </linearGradient>
+    <filter id="tile-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="lock-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <mask id="star-cutout">
+      <rect width="160" height="160" fill="#FFFFFF"/>
+      <path d="M80 89 Q83 104 97 107 Q83 110 80 125 Q77 110 63 107 Q77 104 80 89 Z" fill="#000000"/>
+    </mask>
+    <clipPath id="tile-shape">
+      <rect x="12" y="8" width="136" height="136" rx="32"/>
+    </clipPath>
+  </defs>
+
+  <rect x="12" y="8" width="136" height="136" rx="32" fill="url(#tile)" filter="url(#tile-shadow)"/>
+  <ellipse cx="80" cy="8" rx="96" ry="62" fill="url(#shine)" clip-path="url(#tile-shape)"/>
+
+  <g transform="translate(80 76) scale(0.7) translate(-80 -79)" filter="url(#lock-shadow)">
+    <path d="M52 80 V54 A28 28 0 0 1 108 54 V62" fill="none" stroke="url(#lock)" stroke-width="12" stroke-linecap="round"/>
+    <rect x="36" y="76" width="88" height="62" rx="12" fill="url(#lock)" mask="url(#star-cutout)"/>
+  </g>
+</svg>
