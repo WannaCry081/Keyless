@@ -4,11 +4,6 @@
 
 <h1 align="center">Keyless</h1>
 
-<p align="center">
-  <em>Use your Claude subscription as a local Anthropic- and OpenAI-compatible API.</em>
-</p>
-
----
 
 Keyless is a small local server that answers Anthropic and OpenAI API requests by running your logged-in `claude` (or `codex`) CLI. Point the official SDKs at it and develop without a paid API key.
 
