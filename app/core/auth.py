@@ -21,8 +21,9 @@ if not API_KEY:
     raise SystemExit("API_KEY is not set. Run scripts/create_api_key.py and put the key in .env.")
 
 
-def check_key(x_api_key: str | None = Depends(APIKeyHeader(name="x-api-key", auto_error=False)),
-              bearer: HTTPAuthorizationCredentials | None = Depends(HTTPBearer(auto_error=False))) -> None:
+def check_key(
+        x_api_key: str | None = Depends(APIKeyHeader(name="x-api-key", auto_error=False)),
+        bearer: HTTPAuthorizationCredentials | None = Depends(HTTPBearer(auto_error=False))) -> None:
     """Accept the key the way both SDKs send it: Anthropic uses x-api-key, OpenAI uses a Bearer token."""
     key = x_api_key or (bearer.credentials if bearer else "")
     if not secrets.compare_digest(key.encode(), API_KEY.encode()):
