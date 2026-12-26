@@ -37,7 +37,8 @@ def anthropic_messages(body: dict = Body(examples=[{
             yield format_server_sent_event({"type": "error", "error": {"type": "api_error", "message": str(error)}}, "error")
             return
         yield format_server_sent_event({"type": "content_block_stop", "index": 0}, "content_block_stop")
-        yield format_server_sent_event({"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence": None},
-                   "usage": {"output_tokens": 0}}, "message_delta")
+        yield format_server_sent_event({
+            "type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_sequence": None},
+            "usage": {"output_tokens": 0}}, "message_delta")
         yield format_server_sent_event({"type": "message_stop"}, "message_stop")
     return StreamingResponse(events(), media_type="text/event-stream")

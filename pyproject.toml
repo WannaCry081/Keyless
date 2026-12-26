@@ -7,3 +7,7 @@ dependencies = [
     "uvicorn>=0.58.0",
 ]
 
+
+[tool.ruff.lint]
+# FastAPI declares dependencies and bodies as call defaults
+ignore = ["B008"]

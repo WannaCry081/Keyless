@@ -26,7 +26,7 @@ def run(model: str, system: str, messages: list[dict]) -> dict:
     """Run to completion. Returns {"text", "input_tokens", "output_tokens"}."""
     command, prompt = build_command(model, system, messages, stream=False)
     try:
-        result = subprocess.run(command, input=prompt, capture_output=True, text=True, env=CLI_ENV, timeout=600)
+        result = subprocess.run(command, check=False, input=prompt, capture_output=True, text=True, env=CLI_ENV, timeout=600)
     except FileNotFoundError:
         raise HTTPException(500, f"'{command[0]}' CLI not found. Install it and log in first.")
     if result.returncode != 0:
